@@ -1,0 +1,6 @@
+✗ malformed/parser-robustness.md:5 [§2] Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+✗ malformed/parser-robustness.md:7 [§2.1] Missing required field "id"
+⚠ malformed/parser-robustness.md:7 [§4.6] Unanchored: "test" not found in document
+✗ malformed/parser-robustness.md:15 [§2.3] Missing required field "target"
+
+1 file(s), 4 comment(s), 3 error(s), 1 warning(s)

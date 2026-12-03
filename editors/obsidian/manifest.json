@@ -1,0 +1,10 @@
+{
+  "id": "markdown-comments",
+  "name": "Markdown Comments",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Inline commenting for Markdown documents \u2014 highlights target text, shows comment popovers, and supports create/reply/resolve/delete workflows.",
+  "author": "Markdown Comments Contributors",
+  "authorUrl": "https://github.com/markdown-comments/markdown-comments",
+  "isDesktopOnly": false
+}

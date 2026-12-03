@@ -1,0 +1,62 @@
+{
+  "name": "markdown-comments-typora",
+  "version": "1.0.1",
+  "description": "Inline commenting for Markdown documents in Typora, using the Markdown Comments format.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "author": "Markdown Comments Contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markdown-comments/markdown-comments.git",
+    "directory": "editors/typora"
+  },
+  "homepage": "https://github.com/markdown-comments/markdown-comments/tree/main/editors/typora",
+  "bugs": "https://github.com/markdown-comments/markdown-comments/issues",
+  "keywords": [
+    "typora",
+    "typora-plugin",
+    "markdown",
+    "comments",
+    "review"
+  ],
+  "scripts": {
+    "build": "rollup -c rollup.config.js && mkdir -p plugin && cp dist/main.js dist/style.css plugin/ && cp src/manifest.json plugin/",
+    "build:dev": "node build.js",
+    "pack": "npm run build && node pack.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist plugin node_modules",
+    "install:dev": "npm run build && node scripts/install-dev.js"
+  },
+  "dependencies": {
+    "@markdown-comments/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.2",
+    "@babel/preset-env": "^7.23.2",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-replace": "^5.0.4",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.1.5",
+    "@rollup/plugin-virtual": "^3.0.2",
+    "@types/jquery": "^3.5.33",
+    "@types/node": "^24.19.4",
+    "@typora-community-plugin/core": "^2.10.92",
+    "@typora-community-plugin/esbuild-plugin-typora": "^1.0.12",
+    "archiver": "^5.3.2",
+    "core-js": "^3.0.0",
+    "esbuild": "^0.27.3",
+    "esbuild-sass-plugin": "^3.6.0",
+    "happy-dom": "^20.6.1",
+    "rollup": "^4.1.4",
+    "rollup-plugin-scss": "^4.0.0",
+    "rollup-plugin-typora": "npm:@typora-community-plugin/rollup-plugin-typora@^1.1.0",
+    "sass": "^1.69.5",
+    "typescript": "~5.9.3",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.11"
+  }
+}

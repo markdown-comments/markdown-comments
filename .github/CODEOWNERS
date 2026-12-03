@@ -1,0 +1,2 @@
+# Workflows run with this repository's token, so GitHub asks a maintainer to review every change under .github.
+/.github/ @markdown-comments/maintainers

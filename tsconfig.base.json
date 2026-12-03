@@ -1,0 +1,18 @@
+{
+  "extends": ["@tsconfig/node22"],
+  "compilerOptions": {
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "lib": ["ESNext"],
+
+    // @tsconfig/node22 pairs "module": "nodenext" with "moduleResolution": "node16",
+    // which leaves TypeScript unsure whether a file is ESM or CommonJS. These packages
+    // are ESM-only, so state both explicitly.
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true
+  }
+}

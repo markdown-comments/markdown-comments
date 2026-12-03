@@ -1,0 +1,169 @@
+{
+  "name": "markdown-comments",
+  "displayName": "Markdown Comments",
+  "description": "Inline commenting for Markdown files. Comments are stored as HTML comments in the source, so no sidecar files are needed.",
+  "version": "1.0.0",
+  "publisher": "markdown-comments",
+  "license": "Apache-2.0",
+  "private": true,
+  "author": "Markdown Comments Contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markdown-comments/markdown-comments.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://github.com/markdown-comments/markdown-comments/tree/main/editors/vscode",
+  "bugs": "https://github.com/markdown-comments/markdown-comments/issues",
+  "engines": {
+    "vscode": "^1.123.0",
+    "node": ">=24"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "comments",
+    "review",
+    "annotations"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownComments.addComment",
+        "title": "Markdown Comments: Add Comment"
+      },
+      {
+        "command": "markdownComments.resolveComment",
+        "title": "Markdown Comments: Resolve Comment"
+      },
+      {
+        "command": "markdownComments.unresolveComment",
+        "title": "Markdown Comments: Unresolve Comment"
+      },
+      {
+        "command": "markdownComments.deleteComment",
+        "title": "Markdown Comments: Delete Comment"
+      },
+      {
+        "command": "markdownComments.nextComment",
+        "title": "Markdown Comments: Next Comment"
+      },
+      {
+        "command": "markdownComments.previousComment",
+        "title": "Markdown Comments: Previous Comment"
+      },
+      {
+        "command": "markdownComments.toggleResolvedVisibility",
+        "title": "Markdown Comments: Toggle Resolved Visibility"
+      },
+      {
+        "command": "markdownComments.openPanel",
+        "title": "Markdown Comments: Open Comments Panel"
+      },
+      {
+        "command": "markdownComments.focusComment",
+        "title": "Markdown Comments: Focus Comment in Panel"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markdownComments.addComment",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorLangId == markdown"
+      },
+      {
+        "command": "markdownComments.resolveComment",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == markdown"
+      },
+      {
+        "command": "markdownComments.nextComment",
+        "key": "ctrl+alt+]",
+        "mac": "cmd+alt+]",
+        "when": "editorLangId == markdown"
+      },
+      {
+        "command": "markdownComments.previousComment",
+        "key": "ctrl+alt+[",
+        "mac": "cmd+alt+[",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown Comments",
+      "properties": {
+        "markdownComments.authorName": {
+          "type": "string",
+          "default": "",
+          "description": "Shown as the author of comments you create."
+        },
+        "markdownComments.showResolved": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show resolved comments in the editor and panel."
+        },
+        "markdownComments.showArchived": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show archived comments in the panel."
+        },
+        "markdownComments.gutterIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show gutter icons next to commented lines."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc --noEmit && tsc --noEmit -p tsconfig.webview.json && node esbuild.js",
+    "package": "node scripts/package-vsix.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.webview.json",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test:integration": "npm run compile-tests && vscode-test",
+    "test:e2e": "playwright test --config src/test/e2e/playwright.config.ts",
+    "clean": "rm -rf dist node_modules",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "@markdown-comments/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/sinon": "^17.0.0",
+    "@types/vscode": "~1.120.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "jsdom": "^28.1.0",
+    "ovsx": "^1.4.0",
+    "playwright": "^1.58.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sinon": "^19.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

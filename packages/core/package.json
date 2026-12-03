@@ -1,0 +1,58 @@
+{
+  "name": "@markdown-comments/core",
+  "version": "1.0.0",
+  "description": "Parse, write, and resolve structured comments embedded in Markdown documents. Reference implementation of the Markdown Comments specification.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "author": "Markdown Comments Contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markdown-comments/markdown-comments.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/markdown-comments/markdown-comments/tree/main/packages/core",
+  "bugs": "https://github.com/markdown-comments/markdown-comments/issues",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "!/dist/**/__tests__/*",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "markdown",
+    "comments",
+    "annotations",
+    "review"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "clean": "rm -rf dist node_modules",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.7",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsdown": "^0.22.14",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.11"
+  }
+}
