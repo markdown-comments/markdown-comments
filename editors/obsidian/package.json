@@ -1,0 +1,54 @@
+{
+  "name": "markdown-comments-obsidian",
+  "version": "1.0.0",
+  "description": "Inline commenting for Markdown documents in Obsidian, using the Markdown Comments format.",
+  "license": "Apache-2.0",
+  "private": true,
+  "author": "Markdown Comments Contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markdown-comments/markdown-comments.git",
+    "directory": "editors/obsidian"
+  },
+  "homepage": "https://github.com/markdown-comments/markdown-comments/tree/main/editors/obsidian",
+  "bugs": "https://github.com/markdown-comments/markdown-comments/issues",
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "markdown",
+    "comments",
+    "review"
+  ],
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "postbuild": "node set-version.mjs && node build-release.mjs",
+    "test": "jest",
+    "e2e": "node test/e2e/run.mjs",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "watch": "tsc -w",
+    "clean": "rm -rf dist main.js build node_modules"
+  },
+  "dependencies": {
+    "@markdown-comments/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.5.0",
+    "@codemirror/view": "6.38.6",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^24.19.4",
+    "builtin-modules": "3.3.0",
+    "esbuild": "0.17.3",
+    "jest": "^29.5.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "npm-build-zip": "^2.0.1",
+    "obsidian": "^1.13.1",
+    "ts-jest": "^29.1.0",
+    "tslib": "2.4.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "minimatch": "3.1.2"
+  }
+}

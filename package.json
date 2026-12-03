@@ -1,0 +1,24 @@
+{
+  "name": "markdown-comments-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A portable, editor-agnostic format for embedding structured comments in Markdown documents.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm run check:versions && pnpm -r test && pnpm run conformance",
+    "typecheck": "pnpm -r typecheck",
+    "check:versions": "node scripts/check-versions.mjs",
+    "conformance": "./spec/conformance/run.sh",
+    "validate": "python3 tools/validate-py/validate-comments.py"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.7",
+    "typescript": "~5.9.3"
+  }
+}

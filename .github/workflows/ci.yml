@@ -1,0 +1,71 @@
+name: CI
+
+# pull_request runs the code of a fork with a read-only token and no secrets.
+# pull_request_target is deliberately not used, because it runs with this
+# repository's secrets and token, and running a fork's code there would expose
+# both.
+on:
+  pull_request:
+    branches: [main]
+  # Runs on main also keep the dependency cache warm, because a cache that a
+  # pull_request run writes can be read only by that same pull request.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its earlier run. Runs on main are never
+# cancelled, so every commit that reaches main gets a complete result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The job id is the status check name that branch protection requires, so
+  # renaming it breaks the required check.
+  build-and-test:
+    # Pinned rather than ubuntu-latest, because the conformance corpus needs the
+    # python3 that this image ships, which is 3.12. Python 3.13 changed the text
+    # of a JSON error message that one golden file records.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Every action is pinned to a full commit SHA, because a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # No later step needs git credentials, so the token is not left in
+          # .git/config, where the build and the tests could read it.
+          persist-credentials: false
+      # There is no cache input here, because pnpm is not installed yet. The pnpm
+      # store is cached by the actions/cache step below.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      # The workflow uses only first-party actions/* actions, so the npm that
+      # ships with Node installs pnpm instead of a third-party setup action. It
+      # does not use corepack, because Node 25 and later no longer bundle it.
+      - name: Install the pnpm that packageManager names
+        run: |
+          spec="$(node -p "require('./package.json').packageManager.split('+')[0]")"
+          npm install --global "$spec"
+          expected="${spec#pnpm@}"
+          actual="$(pnpm --version)"
+          echo "pnpm $actual"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::pnpm $actual is on PATH, but packageManager names $expected"
+            exit 1
+          fi
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-node24-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-node24-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test

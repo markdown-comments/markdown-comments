@@ -1,59 +1,66 @@
-# Contributing Guidelines
+# Contributing to Markdown Comments
 
-Thank you for your interest in contributing to our project. Whether it's a bug report, new feature, correction, or additional
-documentation, we greatly value feedback and contributions from our community.
+Thank you for your interest in contributing. This document covers how to propose a change, what the repository expects of a change, and how to report a security issue.
 
-Please read through this document before submitting any issues or pull requests to ensure we have all the necessary
-information to effectively respond to your bug report or contribution.
+## Reporting security issues
 
+Please do not open a public issue for a suspected security problem, because doing so discloses it before there is a fix.
 
-## Reporting Bugs/Feature Requests
+Report it instead through the [AWS Vulnerability Disclosure Program on HackerOne](https://hackerone.com/aws_vdp), or by email to [aws-security@amazon.com](mailto:aws-security@amazon.com). The [vulnerability reporting page](https://aws.amazon.com/security/vulnerability-reporting/) describes the process in more detail. Reports are handled under coordinated disclosure, so we will work with you on the timing of any public description.
 
-We welcome you to use the GitHub issue tracker to report bugs or suggest features.
+## Reporting bugs and requesting features
 
-When filing an issue, please check existing open, or recently closed, issues to make sure somebody else hasn't already
-reported the issue. Please try to include as much information as you can. Details like these are incredibly useful:
+Open an issue and search the existing issues first, since someone may already have raised it. A useful bug report says what you expected, what happened instead, and gives the smallest Markdown document that reproduces the problem. Because this project is a document format, a failing input is usually far more useful than a description of one.
 
-* A reproducible test case or series of steps
-* The version of our code being used
-* Any modifications you've made relevant to the bug
-* Anything unusual about your environment or deployment
+## Proposing a change
 
+Fork the repository, create a branch, make your change, and open a pull request against `main`. Keep a pull request focused on one thing, since a small reviewable change is merged much faster than a large mixed one.
 
-## Contributing via Pull Requests
-Contributions via pull requests are much appreciated. Before sending us a pull request, please ensure that:
+Before opening a pull request, please make sure that the build passes, that the tests pass, and that any new behaviour is covered by a test.
 
-1. You are working against the latest source on the *main* branch.
-2. You check existing open, and recently merged, pull requests to make sure someone else hasn't addressed the problem already.
-3. You open an issue to discuss any significant work - we would hate for your time to be wasted.
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
 
-To send us a pull request, please:
+If you change the Obsidian plugin, also follow [`editors/obsidian/TESTING.md`](editors/obsidian/TESTING.md), because its in-app check, `pnpm e2e` run from `editors/obsidian`, launches the Obsidian desktop app and is not part of `pnpm test`.
 
-1. Fork the repository.
-2. Modify the source; please focus on the specific change you are contributing. If you also reformat all the code, it will be hard for us to focus on your change.
-3. Ensure local tests pass.
-4. Commit to your fork using clear commit messages.
-5. Send us a pull request, answering any default questions in the pull request interface.
-6. Pay attention to any automated CI failures reported in the pull request, and stay involved in the conversation.
+Each of the Obsidian and Typora plugins needs a version that neither plugin has been released under, because both are released under bare `x.y.z` tags and so share one tag namespace. `pnpm check:versions`, which `pnpm test` runs first, compares only the two current versions. It does not check older tags, so a release must not reuse a tag that either plugin has been released under.
 
-GitHub provides additional document on [forking a repository](https://help.github.com/articles/fork-a-repo/) and
-[creating a pull request](https://help.github.com/articles/creating-a-pull-request/).
+## Changes to the specification
 
+The specification in `spec/` is the primary artifact of this project and every implementation depends on it, so changes there are held to a higher bar than changes to any single implementation.
 
-## Finding contributions to work on
-Looking at the existing issues is a great way to find something to contribute on. As our projects, by default, use the default GitHub issue labels (enhancement/bug/duplicate/help wanted/invalid/question/wontfix), looking at any 'help wanted' issues is a great place to start.
+A change to the format needs a matching change to the conformance corpus in `spec/conformance/`, because the corpus is what every implementation validates against and an untested rule is not really part of the format. Add a fixture and its expected output together, and explain in the pull request why existing documents remain valid, or if they do not, say exactly what breaks.
 
+Please open an issue to discuss a format change before writing it. A rule that is easy to add is often hard to remove, since removing it breaks documents that people have already written.
 
-## Code of Conduct
-This project has adopted the [Amazon Open Source Code of Conduct](https://aws.github.io/code-of-conduct).
-For more information see the [Code of Conduct FAQ](https://aws.github.io/code-of-conduct-faq) or contact
-opensource-codeofconduct@amazon.com with any additional questions or comments.
+## Implementing the format elsewhere
 
+Implementations in other languages are welcome, whether they live in this repository or in your own. Validate against the corpus in `spec/conformance/` rather than writing your own fixtures, so that all implementations agree on the same edge cases. If your implementation deliberately does not support part of the format, record that as a known gap rather than adjusting the shared fixtures to match.
 
-## Security issue notifications
-If you discover a potential security issue in this project we ask that you notify AWS/Amazon Security via our [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do **not** create a public github issue.
+## Code review
 
+A maintainer will review your pull request. Reviews are done in good faith and questions in a review are usually requests to understand the change rather than objections to it.
+
+## Contributor agreement
+
+The pull request template carries a line confirming that this project may use, modify, copy, and redistribute your contribution. Submitting the pull request is what records your agreement, so there is no separate form to sign and nothing to repeat on later contributions.
 
 ## Licensing
 
-See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+This project is released under the Apache License 2.0, and contributions are accepted under the same license. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+### File headers
+
+Source files carry a two-line header, and a new source file should carry one too:
+
+```ts
+// Copyright 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: Apache-2.0
+```
+
+Use the comment syntax of the language, so `#` in Python and shell rather than `//`. In a file with a shebang the header goes immediately below it, because the shebang has to stay on the first line.
+
+The header applies to source files, meaning TypeScript, Python, and shell. It is deliberately not applied to the specification, the conformance fixtures, or the golden output files, because the golden files record the line numbers that the validator reports, so adding a line to a fixture would shift every one of them.
