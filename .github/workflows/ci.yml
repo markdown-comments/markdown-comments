@@ -16,8 +16,9 @@ on:
 permissions:
   contents: read
 
-# A new push to a pull request cancels its earlier run. Runs on main are never
-# cancelled, so every commit that reaches main gets a complete result.
+# A new push to a pull request cancels that pull request's running run. On
+# main a running run is left to finish, and only the newest waiting run is
+# kept, because GitHub cancels a pending run when a newer one is queued.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -35,8 +36,9 @@ jobs:
       # Every action is pinned to a full commit SHA, because a tag can be moved.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # No later step needs git credentials, so the token is not left in
-          # .git/config, where the build and the tests could read it.
+          # No later step needs git credentials, so checkout removes its token
+          # once it has fetched, rather than leaving it where the build and the
+          # tests could read it.
           persist-credentials: false
       # There is no cache input here, because pnpm is not installed yet. The pnpm
       # store is cached by the actions/cache step below.

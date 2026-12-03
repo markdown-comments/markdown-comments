@@ -1,2 +1,2 @@
-# Workflows run with this repository's token, so GitHub asks a maintainer to review every change under .github.
+# The maintainers team owns .github, because workflows run with this repository's token.
 /.github/ @markdown-comments/maintainers
