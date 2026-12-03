@@ -1,0 +1,16 @@
+{
+  "id": "markdown-comments.markdown-comments",
+  "name": "Markdown Comments",
+  "version": "1.0.1",
+  "description": "Inline commenting for Markdown documents in Typora, using the Markdown Comments format.",
+  "author": "Markdown Comments Contributors",
+  "authorUrl": "https://github.com/markdown-comments",
+  "repo": "markdown-comments/markdown-comments",
+  "minAppVersion": "1.13.5",
+  "minCoreVersion": "2.3.28",
+  "platforms": [
+    "win32",
+    "linux",
+    "darwin"
+  ]
+}

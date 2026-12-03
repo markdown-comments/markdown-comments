@@ -1,0 +1,490 @@
+// Copyright 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: Apache-2.0
+
+:root {
+  --typora-comment-opacity: 0.25;
+}
+
+// Hide raw comment blocks in Typora's rendered view
+.md-comment {
+  display: none !important;
+}
+
+.typora-comment-highlight {
+  border-radius: 2px;
+  cursor: pointer;
+  background-color: rgba(194, 133, 48, var(--typora-comment-opacity));
+  &:hover {
+    background-color: rgba(194, 133, 48, 0.45);
+  }
+}
+
+.typora-comment-type-suggestion {
+  background-color: rgba(194, 133, 48, var(--typora-comment-opacity));
+  &:hover { background-color: rgba(194, 133, 48, 0.45); }
+}
+
+.typora-comment-type-question {
+  background-color: rgba(194, 133, 48, var(--typora-comment-opacity));
+  &:hover { background-color: rgba(194, 133, 48, 0.45); }
+}
+
+.typora-comment-type-issue {
+  background-color: rgba(194, 133, 48, var(--typora-comment-opacity));
+  &:hover { background-color: rgba(194, 133, 48, 0.45); }
+}
+
+.typora-comment-type-praise {
+  background-color: rgba(194, 133, 48, var(--typora-comment-opacity));
+  &:hover { background-color: rgba(194, 133, 48, 0.45); }
+}
+
+.typora-comment-status-resolved {
+  opacity: 0.3;
+}
+
+.typora-comment-status-archived {
+  display: none;
+}
+
+.typora-comment-block-highlight {
+  border-left: 3px solid rgba(194, 133, 48, 0.8);
+  padding-left: 8px;
+  background-color: rgba(194, 133, 48, 0.1);
+}
+
+.typora-comments-hidden {
+  .typora-comment-highlight {
+    background: none !important;
+  }
+  .typora-comment-indicator {
+    display: none !important;
+  }
+}
+
+.typora-comment-indicator {
+  position: absolute;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  color: var(--primary-color, #4a90d9);
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  z-index: 10;
+  border-radius: 3px;
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  &::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+  }
+  &:hover {
+    opacity: 1;
+    background: rgba(128, 128, 128, 0.15);
+  }
+  &:focus-visible {
+    outline: 2px solid #2196F3;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media print {
+  .typora-comment-indicator {
+    display: none !important;
+  }
+}
+
+@keyframes typora-comment-flash {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.typora-comment-flash {
+  animation: typora-comment-flash 0.3s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typora-comment-flash {
+    animation: none;
+  }
+  .typora-comment-popover-enter,
+  .typora-comment-popover-visible,
+  .typora-comment-popover-exit {
+    transition: none !important;
+  }
+}
+
+// --- Popover styles ---
+
+.typora-comment-popover {
+  position: fixed;
+  z-index: 99999;
+  max-width: 25rem;
+  max-height: 31.25rem;
+  overflow-y: auto;
+  background: var(--bg-color, #fff);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-color, #333);
+}
+
+.typora-comment-popover-enter {
+  opacity: 0;
+}
+
+.typora-comment-popover-visible {
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.typora-comment-popover-exit {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.typora-comment-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color, #eee);
+}
+
+.typora-comment-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.125rem;
+  cursor: pointer;
+  opacity: 0.5;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  &:hover { opacity: 1; }
+  &:focus-visible { outline: 2px solid #2196F3; border-radius: 4px; }
+}
+
+.typora-comment-popover-body {
+  padding: 12px;
+}
+
+.typora-comment-popover-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color, #eee);
+  flex-wrap: wrap;
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--meta-content-color, #888);
+    padding: 12px 16px;
+    min-height: 44px;
+    &:hover { color: var(--text-color); }
+    &:focus-visible { outline: 2px solid #2196F3; outline-offset: -2px; }
+  }
+}
+
+.typora-comment-type-select {
+  padding: 4px 8px;
+  min-height: 44px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: var(--bg-color, #fff);
+  &:focus-visible { outline: 2px solid #2196F3; }
+}
+
+.typora-comment-popover textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 8px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  &:focus-visible { outline: 2px solid rgba(33, 150, 243, 0.5); border-color: #2196F3; }
+}
+
+.typora-comment-reasoning {
+  margin-top: 8px;
+  summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--meta-content-color, #888);
+    &:hover { color: var(--text-color, #333); }
+    &:focus-visible { outline: 2px solid #2196F3; border-radius: 2px; }
+  }
+  textarea, .typora-comment-reasoning-text {
+    margin-top: 4px;
+  }
+}
+
+.typora-comment-submit {
+  background: var(--primary-color, #2196F3) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  &:hover { background: #1976D2 !important; }
+}
+
+// Type badges - small colored dot + text
+.typora-comment-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-color);
+  
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+}
+
+.typora-comment-type-badge.typora-comment-type-comment::before { background: #2196F3; }
+.typora-comment-type-badge.typora-comment-type-suggestion::before { background: #4CAF50; }
+.typora-comment-type-badge.typora-comment-type-question::before { background: #9C27B0; }
+.typora-comment-type-badge.typora-comment-type-issue::before { background: #F44336; }
+.typora-comment-type-badge.typora-comment-type-praise::before { background: #F9A825; }
+
+// Status badges - subtle text only
+.typora-comment-status-badge {
+  font-size: 0.75rem;
+  color: var(--meta-content-color, #999);
+}
+
+.typora-comment-status-badge.typora-comment-status-resolved::before {
+  content: '✓ ';
+}
+
+.typora-comment-status-badge.typora-comment-status-archived {
+  font-style: italic;
+}
+
+.typora-comment-content-display {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.typora-comment-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--meta-content-color, #999);
+}
+
+// Replies
+.typora-comment-replies {
+  margin-top: 12px;
+  border-top: 1px solid var(--border-color, #eee);
+  border-left: 2px solid var(--border-color, #eee);
+  padding-top: 8px;
+  padding-left: 12px;
+}
+
+.typora-comment-reply {
+  padding: 8px 0;
+  & + & { border-top: 1px solid var(--border-color, #f0f0f0); }
+}
+
+.typora-comment-reply-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.typora-comment-reply-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--meta-content-color, #999);
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--meta-content-color, #888);
+    padding: 12px 16px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: -12px 0;
+    &:hover { color: var(--text-color); }
+    &:focus-visible { outline: 2px solid #2196F3; border-radius: 4px; }
+  }
+}
+
+.typora-comment-reply-form {
+  margin-top: 8px;
+  textarea { min-height: 3.75rem; }
+}
+
+.typora-comment-reply-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--meta-content-color, #888);
+    padding: 12px 16px;
+    min-height: 44px;
+    &:hover { color: var(--text-color); }
+    &:focus-visible { outline: 2px solid #2196F3; outline-offset: -2px; }
+  }
+}
+
+.typora-comment-stacked-body {
+  max-height: 25rem;
+  overflow-y: auto;
+}
+
+.typora-comment-stacked-section {
+  padding: 12px;
+  & + & { border-top: 2px solid var(--border-color, #ddd); }
+}
+
+.typora-comment-stacked-label {
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.typora-comment-section-header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.typora-comment-warning {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--item-hover-bg-color, #FFF3E0);
+  border-left: 3px solid #FFB74D;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #E65100;
+}
+
+.typora-comment-edit-wrapper {
+  .typora-comment-type-select {
+    margin-bottom: 8px;
+    width: 100%;
+  }
+}
+
+.typora-comment-edit-textarea,
+.typora-comment-reply-edit-textarea {
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 8px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  &:focus-visible { outline: 2px solid rgba(33, 150, 243, 0.5); border-color: #2196F3; }
+}
+
+.typora-comment-gutter-btn {
+  position: fixed;
+  z-index: 99999;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-color, #2196F3);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: auto !important;
+  -webkit-user-select: none;
+  transition: transform 0.1s, background 0.1s;
+  &:hover {
+    background: #1976D2;
+    transform: scale(1.1);
+  }
+}
+
+// Settings tab text input styling.
+//
+// The framework builds `addText` as a bare `<input type="text">` appended to
+// `.typ-setting-controls`, and ships no CSS for either, so an unstyled input can end up
+// with no visible size in Typora's settings panel. The button below needs hand-styling
+// for the same reason. Matched to the button so the panel reads consistently.
+// The opacity field is also built with `addText` and then switched to type="number", so
+// it needs the same rule.
+.typ-setting-item .typ-setting-controls input[type="text"],
+.typ-setting-item .typ-setting-controls input[type="number"] {
+  min-width: 180px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+// Settings tab button styling to match framework marketplace buttons
+.typ-setting-item .typ-button {
+  padding: 4px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}

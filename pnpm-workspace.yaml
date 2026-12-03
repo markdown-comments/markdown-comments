@@ -1,0 +1,11 @@
+# Workspace members are listed explicitly rather than globbed.
+#
+# Editor plugins live under editors/ and are written in whatever language their host
+# demands, so a future Rust plugin for Zed or Kotlin plugin for IntelliJ must not be
+# picked up by the JavaScript tooling. Listing members by hand keeps that boundary
+# obvious instead of relying on a glob quietly skipping directories.
+packages:
+  - packages/core
+  - editors/vscode
+  - editors/obsidian
+  - editors/typora

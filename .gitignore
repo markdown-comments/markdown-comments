@@ -1,0 +1,40 @@
+# Build output
+dist/
+build/
+*.vsix
+*.tsbuildinfo
+
+# Editor plugin build output.
+#
+# The Obsidian and Typora builds emit their loadable bundles in place rather than into
+# dist/, because that is the shape each host loads. These were committed in the past so
+# that an install script could fetch them directly from the repository; releases now
+# carry them instead, so they are generated rather than tracked.
+editors/obsidian/main.js
+# Written by the Obsidian DOM check (`pnpm e2e`): a summary, per-case rows and a screenshot.
+editors/obsidian/test/e2e/results/
+editors/typora/plugin/
+editors/typora/plugin.zip
+
+# Typora's local vault config directory. The Typora dev install writes a plugin build
+# into the test vault's copy of it.
+.typora/
+
+# Dependencies
+node_modules/
+
+# Test and coverage output
+coverage/
+.vitest/
+.vscode-test/
+# The VS Code integration tests compile into out/ before they run.
+editors/vscode/out/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and OS noise
+.DS_Store
+*.swp

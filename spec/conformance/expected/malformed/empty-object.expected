@@ -1,0 +1,6 @@
+✗ malformed/empty-object.md:3 [§2.1] Missing required field "id"
+✗ malformed/empty-object.md:3 [§2.1] Missing required field "content"
+✗ malformed/empty-object.md:3 [§2.3] Missing required field "target"
+✗ malformed/empty-object.md:3 [§2.4] Missing required field "created"
+
+1 file(s), 1 comment(s), 4 error(s), 0 warning(s)
