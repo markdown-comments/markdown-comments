@@ -28,7 +28,6 @@
     "annotations"
   ],
   "main": "./dist/extension.js",
-  "icon": "media/icon.png",
   "activationEvents": [
     "onLanguage:markdown"
   ],
