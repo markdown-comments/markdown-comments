@@ -61,6 +61,8 @@ pnpm test
 
 Each component builds with the native tooling of its own language, and there is no repository-wide build system. That is deliberate, because the components are independent apart from sharing the core library, and it means a future plugin written in Rust or Kotlin can use its own toolchain without anything else changing.
 
+The root `package.json` overrides two transitive development dependencies to versions with security fixes, because the packages that pull them in still require vulnerable versions. `@vscode/test-cli` 0.0.15 requires `mocha` 11, which requires `serialize-javascript` 6, so `mocha` 11 gets `serialize-javascript` 7.1.3. Remove that override once `@vscode/test-cli` accepts `mocha` 12. `obsidian` 1.13 pins `moment` 2.29.4, so it gets 2.31.0. The `obsidian` releases that fix this also require newer CodeMirror versions than the Obsidian plugin builds against, so remove that override when the plugin moves to one of them.
+
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for the standards expected of participants.
