@@ -1,0 +1,140 @@
+name: Release the Typora plugin
+
+# A release is started by hand only, from the Actions tab or with gh workflow run. Starting it
+# with the version is the maintainer's confirmation, so the jobs check everything again against
+# the live repository before they write anything, however the run was started.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The plugin version, which must equal editors/typora/src/manifest.json at the newest release commit on main
+        required: true
+        type: string
+      notes:
+        description: The release notes, which become the GitHub Release's description
+        required: true
+        type: string
+      commit:
+        description: The full id of the release commit, or empty for the newest release commit on main
+        required: false
+        type: string
+        default: ""
+
+# Each job asks for the permissions it needs, and gets nothing else.
+permissions: {}
+
+# Two runs never overlap. A run that starts while another is running waits for it, and GitHub
+# cancels a waiting run when a newer one is queued.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  # Checks the release commit, the version, the tags and the releases before anything is built.
+  # Its token can't push, so GitHub hides draft releases from it, and the release job checks the
+  # drafts again with its own token.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      # Every action is pinned to a full commit SHA, because a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      # The inputs reach the script through its environment and never through the text of a
+      # shell command, so nothing in them can run as a command.
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+          COMMIT: ${{ inputs.commit }}
+        run: node .github/scripts/typora-release.mjs plan
+
+  # Builds plugin.zip from the release commit. The install runs the dependencies' install
+  # scripts, so this job gets a read-only token and its checkout keeps no credentials.
+  build:
+    needs: plan
+    # Pinned rather than ubuntu-latest, because the conformance corpus needs the python3 that
+    # this image ships, as in ci.yml.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.zip.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Install the pnpm that packageManager names
+        run: |
+          spec="$(node -p "require('./package.json').packageManager.split('+')[0]")"
+          npm install --global "$spec"
+          expected="${spec#pnpm@}"
+          actual="$(pnpm --version)"
+          echo "pnpm $actual"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::pnpm $actual is on PATH, but packageManager names $expected"
+            exit 1
+          fi
+      # No dependency cache is restored, so the release is built from the lockfile alone.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      # pack.js gives the same bytes for the same commit, so anyone can rebuild plugin.zip and
+      # compare its SHA-256 with the digest that GitHub shows for the release asset.
+      - id: zip
+        working-directory: editors/typora
+        run: |
+          node pack.js
+          sha="$(sha256sum plugin.zip | cut -d ' ' -f 1)"
+          echo "plugin.zip SHA-256: $sha"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin-zip
+          path: editors/typora/plugin.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job that can write. It runs no code from the release commit, only the script on
+  # main, which checks everything again before its first write.
+  release:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugin-zip
+          path: artifact
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+          COMMIT: ${{ needs.plan.outputs.commit }}
+          ZIP: artifact/plugin.zip
+          ZIP_SHA256: ${{ needs.build.outputs.sha256 }}
+        run: node .github/scripts/typora-release.mjs publish

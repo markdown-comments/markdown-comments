@@ -28,7 +28,7 @@ Because comments are plain HTML comments, a document carrying them renders norma
 | Path | What it is |
 |---|---|
 | [`spec/`](spec/) | The format specification and the shared conformance corpus. This is the primary artifact. |
-| [`packages/core/`](packages/core/) | `@markdown-comments/core`, the TypeScript reference implementation, published to npm. |
+| [`packages/core/`](packages/core/) | `@markdown-comments/core`, the TypeScript reference implementation. It isn't published to npm yet. |
 | [`editors/vscode/`](editors/vscode/) | The VS Code extension, built on the core library. |
 | [`editors/obsidian/`](editors/obsidian/) | The Obsidian plugin, built on the core library. |
 | [`editors/typora/`](editors/typora/) | The Typora plugin, built on the core library. |
@@ -37,7 +37,16 @@ Because comments are plain HTML comments, a document carrying them renders norma
 
 ## Status
 
-Pre-release. The specification is at version 1.0 and the conformance corpus is stable, but the packaging and distribution of each component is still being set up, so nothing is published to a public registry yet.
+The format, the core library, and the editor plugins are at version 1.0, and their source is public in this repository. The conformance corpus is stable, and each package's exact version is in its `package.json`.
+
+None of the packages is in a registry yet. The core library isn't on npm, and the VS Code extension isn't on the VS Code Marketplace or Open VSX. The Obsidian plugin isn't in Obsidian's community plugin list, and the Typora plugin isn't in the plugin list of the typora-community-plugin framework. There are no GitHub Releases or tags yet either.
+
+For now, build the component you want from source:
+
+- For the core library, follow [Developing](packages/core/README.md#developing) in its README.
+- For the VS Code extension, follow [Building from source](editors/vscode/README.md#building-from-source) in its README, which ends by installing the `.vsix` file into VS Code.
+- For the Obsidian plugin, follow [Installing the build under test](editors/obsidian/TESTING.md#installing-the-build-under-test) in its testing guide, which builds the plugin and unpacks `build/plugin.zip` into a vault's plugins folder.
+- For the Typora plugin, install the [typora-community-plugin](https://github.com/typora-community-plugin/typora-community-plugin) framework first, because Typora loads this plugin only through that framework and Typora on its own loads nothing from the test vault. Next, run the commands under [Building](#building) below, which write the plugin into `editors/typora/plugin/`. Then run `node editors/typora/scripts/install-dev.js`, which copies that build into the plugin's test vault, and open `editors/typora/test/vault` in Typora. The comment at the top of [`install-dev.js`](editors/typora/scripts/install-dev.js) explains how the framework loads it, and the repository has no other Typora install instructions yet.
 
 ## Using the format
 
