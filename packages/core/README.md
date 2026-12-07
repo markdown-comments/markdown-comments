@@ -2,13 +2,11 @@
 
 The TypeScript reference implementation of the [Markdown Comments](https://github.com/markdown-comments/markdown-comments/blob/main/spec/markdown-comments-1.0.md) format. It parses comments out of a Markdown document, writes new ones in, resolves each comment back to the text it annotates, and escapes payloads so that a comment cannot break the HTML comment that carries it.
 
-This package is the platform the editor plugins in this repository are built on, and it is published so that anyone can build their own integration on the same foundation rather than reimplementing the format.
+This package is the platform the editor plugins in this repository are built on, and it is a separate package so that anyone can build their own integration on the same foundation rather than reimplementing the format.
 
 ## Installing
 
-```bash
-npm install @markdown-comments/core
-```
+The package isn't published to npm yet, so `npm install @markdown-comments/core` doesn't work today. For now, build it from source in the [Markdown Comments repository](https://github.com/markdown-comments/markdown-comments) as described under [Developing](#developing).
 
 The package is ESM-only and requires Node 22 or later. Bundlers targeting a browser or an Electron renderer can consume it directly, since it has no runtime dependencies and does not use any Node built-ins.
 
